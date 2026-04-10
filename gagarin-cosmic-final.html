@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Юрий Гагарин - Первый в Космосе</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e3c72;
+            --secondary-blue: #2a5298;
+            --accent-orange: #ff6b35;
+            --accent-cyan: #00d9ff;
+            --dark-bg: #0a0e27;
+            --text-white: #ffffff;
+            --gold: #ffd700;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, rgba(30, 60, 114, 0.7) 0%, rgba(10, 14, 39, 0.8) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/></filter></defs><rect width="1200" height="600" fill="%23000814" filter="url(%23noise)" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            animation: zoomOut 20s ease-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes zoomOut {
+            0% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInScale 1.2s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero h1 {
+            font-size: 5.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #00d9ff, #ffd700, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInDown 1.2s ease-out;
+            text-shadow: 0 0 30px rgba(0, 217, 255, 0.5);
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero .subtitle {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease-out 0.2s both;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .hero .description {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.85;
+            line-height: 1.8;
+            animation: fadeInUp 1.2s ease-out 0.4s both;
+            font-style: italic;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.2s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 16px 45px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+            z-index: 5;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-orange));
+            color: white;
+            box-shadow: 0 10px 40px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-cyan);
+            border: 2px solid var(--accent-cyan);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-cyan);
+            color: var(--dark-bg);
+            box-shadow: 0 10px 40px rgba(0, 217, 255, 0.5);
+        }
+
+        /* ===== SCROLL INDICATOR ===== */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--accent-cyan);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* ===== TABS SECTION ===== */
+        .tabs-section {
+            position: relative;
+            z-index: 10;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.95) 0%, rgba(10, 14, 39, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            border-top: 3px solid var(--accent-cyan);
+        }
+
+        .tabs-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 14px 32px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            color: var(--text-white);
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-orange));
+            z-index: -1;
+            transition: left 0.4s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-3px);
+        }
+
+        .tab-btn:hover::before {
+            left: 0;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-orange));
+            border-color: var(--accent-orange);
+            color: white;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.6);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeInContent 0.8s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInContent {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== CONTENT CARDS ===== */
+        .card {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.08) 0%, rgba(255, 107, 53, 0.08) 100%);
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            border-color: var(--accent-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.3);
+        }
+
+        .card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        /* ===== IMAGE WITH TEXT ===== */
+        .image-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin: 40px 0;
+        }
+
+        .image-wrapper {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--accent-cyan);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.4);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), transparent);
+            pointer-events: none;
+        }
+
+        /* ===== HIGHLIGHT BOX ===== */
+        .highlight {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(0, 217, 255, 0.15));
+            border-left: 5px solid var(--gold);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            backdrop-filter: blur(5px);
+            animation: highlightPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes highlightPulse {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        .highlight strong {
+            color: var(--gold);
+        }
+
+        /* ===== GRID ITEMS ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .grid-item {
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.4), rgba(42, 82, 152, 0.3));
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            animation: gridItemFade 0.8s ease-out both;
+        }
+
+        @keyframes gridItemFade {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .grid-item:nth-child(1) { animation-delay: 0.1s; }
+        .grid-item:nth-child(2) { animation-delay: 0.2s; }
+        .grid-item:nth-child(3) { animation-delay: 0.3s; }
+        .grid-item:nth-child(4) { animation-delay: 0.4s; }
+        .grid-item:nth-child(5) { animation-delay: 0.5s; }
+        .grid-item:nth-child(6) { animation-delay: 0.6s; }
+
+        .grid-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-orange);
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(0, 217, 255, 0.15));
+            box-shadow: 0 20px 50px rgba(0, 217, 255, 0.3);
+        }
+
+        .grid-item .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .grid-item h4 {
+            color: var(--accent-cyan);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .grid-item p {
+            opacity: 0.85;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ===== FORMULA ===== */
+        .formula-box {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(255, 107, 53, 0.1));
+            border: 2px solid var(--accent-cyan);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            color: var(--accent-cyan);
+            animation: formulaPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes formulaPulse {
+            0%, 100% {
+                text-shadow: 0 0 10px var(--accent-cyan);
+            }
+            50% {
+                text-shadow: 0 0 25px var(--accent-cyan), 0 0 35px var(--accent-orange);
+            }
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-cyan), var(--accent-orange));
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            text-align: right;
+            padding-right: 55%;
+        }
+
+        .timeline-item:nth-child(even) {
+            padding-left: 55%;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-orange);
+            border: 4px solid var(--dark-bg);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px var(--accent-orange);
+        }
+
+        .timeline-content {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(0, 217, 255, 0.15));
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 107, 53, 0.5);
+        }
+
+        .timeline-content h4 {
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .timeline-date {
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.95), rgba(30, 60, 114, 0.8));
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 3px solid var(--accent-cyan);
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(255, 107, 53, 0.2));
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            color: var(--accent-cyan);
+            text-decoration: none;
+            transition: all 0.4s ease;
+            font-size: 1.3rem;
+        }
+
+        .social-link:hover {
+            border-color: var(--accent-orange);
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.3), rgba(0, 217, 255, 0.2));
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.4);
+        }
+
+        /* ===== AUTHOR SECTION ===== */
+        .author-section {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.15) 0%, rgba(255, 107, 53, 0.1) 100%);
+            border-top: 3px solid var(--accent-cyan);
+            border-bottom: 3px solid var(--accent-orange);
+            padding: 50px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .author-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .author-title {
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .author-name {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            margin-bottom: 10px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            letter-spacing: 2px;
+        }
+
+        .author-class {
+            font-size: 1.3rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .author-description {
+            font-size: 1.05rem;
+            opacity: 0.85;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .author-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-orange));
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            animation: fadeInUp 1s ease-out 0.8s both;
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.4);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .image-section {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                padding-left: 80px;
+                padding-right: 0;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.4rem;
+            }
+
+            .tabs-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .author-name {
+                font-size: 1.5rem;
+            }
+
+            .author-class {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🚀 ЮРИЙ ГАГАРИН 🚀</h1>
+            <p class="subtitle">ПЕРВЫЙ ЧЕЛОВЕК В КОСМОСЕ</p>
+            <p class="description">«Я вижу Землю... Она голубая, как драгоценный камен�� в чёрном вельвете космоса»</p>
+            <div class="hero-buttons">
+                <a href="#tabs" class="btn btn-primary">↓ Исследовать ↓</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===== TABS ===== -->
+    <section class="tabs-section" id="tabs">
+        <div class="tabs-wrapper">
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="biography">📖 Биография</button>
+                <button class="tab-btn" data-tab="mission">🛸 Миссия Восток-1</button>
+                <button class="tab-btn" data-tab="science">🔬 Наука</button>
+                <button class="tab-btn" data-tab="legacy">🌟 Наследие</button>
+                <button class="tab-btn" data-tab="facts">📊 Факты</button>
+            </div>
+
+            <!-- TAB 1: BIOGRAPHY -->
+            <div class="tab-content active" id="biography">
+                <div class="card">
+                    <h3>👨 Жизнь Легенды</h3>
+                    <p>Юрий Алексеевич Гагарин родился 9 марта 1934 года в деревне Клушино Смоленской области. Его история — это история восхождения от скромного происхождения до величайших высот.</p>
+                </div>
+
+                <div class="image-section">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=500&h=600&fit=crop" alt="Юрий Гагарин">
+                    </div>
+                    <div>
+                        <h3 style="color: var(--accent-cyan); font-size: 1.8rem;">Ранние Годы</h3>
+                        <p>Родился в простой рабочей семье. Его отец был плотником, мать — смотрительницей больницы. Несмотря на скромное происхождение, Юрий обнаружил выдающиеся способности в учёбе.</p>
+                        <div class="highlight">
+                            <strong>🎓 Образование:</strong> Техническое училище в Москве, затем Чугуевская аэрошкола ВВС.
+                        </div>
+                        <p style="margin-top: 20px;">Начал лётную карьеру в 1957 году, совершив более 230 полётов в истребителе МиГ-15.</p>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div class="grid-item">
+                        <div class="icon">🏆</div>
+                        <h4>Отбор</h4>
+                        <p>Выбран из 20 кандидатов благодаря психологической устойчивости, физическому здоровью и скромному характеру</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🎯</div>
+                        <h4>Рост</h4>
+                        <p>157 см — идеальный рост для тесной кабины Восток-1. Был один из самых низких среди космонавтов</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">💪</div>
+                        <h4>Подготовка</h4>
+                        <p>Интенсивная подготовка в течение года включала тренировки на центрифуге, парашютные прыжки и изучение техники</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">👨‍👩‍👧</div>
+                        <h4>Семья</h4>
+                        <p>Был женат на Валентине Лорис-Еленской. У них было две дочери: Елена и Галина</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🌍</div>
+                        <h4>Дипломат</h4>
+                        <p>После полёта посетил более 30 стран, став неофициальным послом Советского Союза</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">✍️</div>
+                        <h4>Автор</h4>
+                        <p>Написал книгу «Дорога в космос» и множество статей о будущем космических исследований</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: MISSION -->
+            <div class="tab-content" id="mission">
+                <div class="card">
+                    <h3>🛸 Исторический Полёт</h3>
+                    <p>12 апреля 1961 года в 09:07 по московскому времени ракета-носитель Р-7 стартовала с космодрома Байконур. Это был величайший момент в истории человечества!</p>
+                </div>
+
+                <div class="image-section">
+                    <div>
+                        <h3 style="color: var(--accent-cyan); font-size: 1.8rem;">Корабль Восток-1</h3>
+                        <p>Восток-1 был первым в мире пилотируемым космическим кораблём. Его конструкция была разработана советским конструктором Сергеем Королёвым и его командой.</p>
+                        <div class="highlight">
+                            <strong>📦 Вес:</strong> 4,725 кг (без топлива)<br>
+                            <strong>📐 Диаметр:</strong> 2,43 м<br>
+                            <strong>⚡ Двигатели:</strong> Тормозной двигатель, 16 ориентировочных двигателей
+                        </div>
+                        <p style="margin-top: 20px;">Все системы работали в автоматическом режиме. Гагарин не управлял кораблём вручную — это была полностью автоматизированная миссия.</p>
+                    </div>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=500&h=600&fit=crop" alt="Восток-1">
+                    </div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">09:07</div>
+                            <h4>СТАРТ</h4>
+                            <p>Ракета-носитель Р-7 стартует с площадки 1. На борту космонавт Юрий Гагарин произносит историческое «ПОЕХАЛИ!»</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">09:45</div>
+                            <h4>ВЫХОД НА ОРБИТУ</h4>
+                            <p>Корабль успешно выходит на стабильную орбиту высотой 327 км. Начинаются первые наблюдения земной поверхности из космоса.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">10:25</div>
+                            <h4>ПОЛНЫЙ ВИТОК</h4>
+                            <p>Гагарин совершает полный оборот вокруг Земли. Видит голубую планету с её прекрасными облаками, морями и материками.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">10:55</div>
+                            <h4>ВОЗВРАЩЕНИЕ</h4>
+                            <p>Спускаемый аппарат входит в плотные слои атмосферы. Температура достигает 1,650°С. Гагарин успешно приземляется в Казахстане.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div class="grid-item">
+                        <div class="icon">⏱️</div>
+                        <h4>Продолжительность</h4>
+                        <p><strong>108 минут</strong> — один полный виток вокруг Земли</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🌍</div>
+                        <h4>Высота орбиты</h4>
+                        <p><strong>327 км</strong> над поверхностью Земли</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">⚡</div>
+                        <h4>Орбитальная скорость</h4>
+                        <p><strong>7,900 м/с</strong> (первая космическая скорость)</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🔄</div>
+                        <h4>Период обращения</h4>
+                        <p><strong>90 минут</strong> на один полный оборот</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">💥</div>
+                        <h4>Максимальные перегрузки</h4>
+                        <p><strong>10G</strong> при входе в атмосферу</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🛰️</div>
+                        <h4>Расстояние</h4>
+                        <p><strong>40,868 км</strong> — длина орбиты по экватору</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: SCIENCE -->
+            <div class="tab-content" id="science">
+                <div class="card">
+                    <h3>🔬 Научная Революция</h3>
+                    <p>Полёт Гагарина был не просто подвигом — это была научная революция, подтвердившая теории Циолковского и открывшая новую эру космических исследований.</p>
+                </div>
+
+                <div class="image-section">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=500&h=600&fit=crop" alt="Космос">
+                    </div>
+                    <div>
+                        <h3 style="color: var(--accent-cyan); font-size: 1.8rem;">Циолковский и Его Формула</h3>
+                        <p>Константин Эдуардович Циолковский, учитель из Калуги, за десятилетия до полёта вывел революционную формулу движения ракеты.</p>
+                        <div class="formula-box">
+                            V = I × ln(M₁ / M₂)
+                        </div>
+                        <p style="margin-top: 20px;"><strong>Где:</strong></p>
+                        <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                            <li>✓ <strong>V</strong> — скорость ракеты</li>
+                            <li>✓ <strong>I</strong> — удельный импульс (скорость истечения газов)</li>
+                            <li>✓ <strong>M₁</strong> — начальная масса (с топливом)</li>
+                            <li>✓ <strong>M₂</strong> — конечная масса (без топлива)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🌌 Преодоле��ие Гравитации</h3>
+                    <p>Для выхода на орбиту необходимо достичь <strong>первой космической скорости</strong> — минимальной скорости, при которой объект движется в гравитационном поле, но не падает на поверхность.</p>
+                    <div class="formula-box">
+                        V₁ = √(GM / R) ≈ 7,900 м/с
+                    </div>
+                    <div class="highlight">
+                        При этой скорости центробежная сила уравновешивает гравитационное притяжение Земли, превращая корабль в искусственный спутник.
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div class="grid-item">
+                        <div class="icon">🧬</div>
+                        <h4>Физиология</h4>
+                        <p>Доказано, что организм человека способен переносить невесомость и высокие перегрузки (до 10G)</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">☀️</div>
+                        <h4>Радиация</h4>
+                        <p>Получены первые данные о космической радиации и её влиянии на биологические организмы</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🌡️</div>
+                        <h4>Температура</h4>
+                        <p>Измерены экстремальные температуры: от -270°С в глубоком космосе до 1,650°С при входе в атмосферу</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">📡</div>
+                        <h4>Телеметрия</h4>
+                        <p>Разработана система дистанционного мониторинга состояния космонавта и параметров корабля</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🛡️</div>
+                        <h4>Защита</h4>
+                        <p>Создана система теплозащиты корпуса и парашютной системы для безопасного возвращения</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🔬</div>
+                        <h4>Материалы</h4>
+                        <p>Разработаны новые материалы, способные выдерживать экстремальные условия космоса</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>⚡ Физика Реактивного Движения</h3>
+                    <p>Основной принцип работы ракеты основан на <strong>третьем законе Ньютона</strong>: если ракета выбрасывает газы в одну сторону с большой скоростью, она движется в противоположную сторону с силой:</p>
+                    <div class="formula-box">
+                        F = dm/dt × v_выхлопа
+                    </div>
+                    <div class="highlight">
+                        <strong>Сила тяги пропорциональна скорости расхода топлива и скорости выхлопных газов</strong>. Чем больше сжигаем топлива и чем выше скорость выхлопа, тем мощнее толчок.
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: LEGACY -->
+            <div class="tab-content" id="legacy">
+                <div class="card">
+                    <h3>🌟 Вечное Наследие</h3>
+                    <p>Гагарин стал символом эпохи, вдохновением для миллионов и олицетворением человеческого духа. Его влияние ощущается по всему миру и по сей день.</p>
+                </div>
+
+                <div class="image-section">
+                    <div>
+                        <h3 style="color: var(--accent-cyan); font-size: 1.8rem;">Мировое Признание</h3>
+                        <p>После успешного полёта Гагарин стал мировой знаменитостью. Его встречали как героя во всех странах мира. Он стал послом космических исследований и мира.</p>
+                        <div class="highlight">
+                            <strong>🌍 День Космонавтики:</strong> 12 апреля объявлено Международным днём полётов человека в космос, отмечается во всём мире.
+                        </div>
+                        <p style="margin-top: 20px;">Его посмертный рейтинг популярности даже выше, чем при жизни. Гагарин стал вечным символом мечты о космосе.</p>
+                    </div>
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=500&h=600&fit=crop" alt="Земля из космоса">
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div class="grid-item">
+                        <div class="icon">🏛️</div>
+                        <h4>Памятники</h4>
+                        <p>Памятники Гагарину установлены в десятках городов: Москве, Берлине, Праге, Кубе, Нью-Йорке и других</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">📚</div>
+                        <h4>Музеи</h4>
+                        <p>Музеи космонавтики и мемориальные центры имени Гагарина посещают миллионы туристов ежегодно</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🚀</div>
+                        <h4>Вдохновение</h4>
+                        <p>Его полёт вдохновил тысячи людей выбрать карьеру в космонавтике, астрономии и науке</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🎬</div>
+                        <h4>Культура</h4>
+                        <p>Персонаж множества фильмов, книг, песен, произведений искусства и литературы</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🎓</div>
+                        <h4>Образование</h4>
+                        <p>Его история преподаётся в школах как пример мужества, упорства и веры в мечту</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">💫</div>
+                        <h4>Вечность</h4>
+                        <p>Его имя носят города, улицы, площади, научные центры, даже кратер на Луне</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🌌 Начало Космической Эры</h3>
+                    <p>Полёт Гагарина положил начало эпохе пилотируемых космических полётов. После него последовали полёты Германа Титова, американцев Джона Гленна и других астронавтов. За 65 лет в космосе побывало более 600 астронавтов из 40 стран.</p>
+                    <div class="highlight">
+                        <strong>🚀 Это все началось с одного полёта</strong> — полёта Юрия Гагарина 12 апреля 1961 года.
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: FACTS -->
+            <div class="tab-content" id="facts">
+                <div class="card">
+                    <h3>📊 Удивительные Факты</h3>
+                    <p>Вот несколько интересных и порой неизвестных деталей о Гагарине и его исторической миссии:</p>
+                </div>
+
+                <div class="image-section">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=500&h=600&fit=crop" alt="Портрет Гагарина">
+                    </div>
+                    <div>
+                        <h3 style="color: var(--accent-cyan); font-size: 1.8rem;">Неожиданные Факты</h3>
+                        <div class="highlight">
+                            <strong>📏 Рост:</strong> 157 см — был относительно низкого роста. Это считалось идеальным для тесной кабины Восток-1.
+                        </div>
+                        <div class="highlight">
+                            <strong>🎯 Выбор:</strong> Отобран из 20 кандидатов. Его скромность и спокойствие в стрессовых ситуациях сыграли ключевую роль.
+                        </div>
+                        <div class="highlight">
+                            <strong>🪂 Прыжок:</strong> Гагарин выпрыгнул из спускаемого аппарата на парашюте на высоте 7 км. Технически он первый человек, прыгнувший с самой высокой высоты!
+                        </div>
+                        <div class="highlight">
+                            <strong>🔧 Автомат:</strong> Не управлял кораблём вручную. Весь полёт был полностью автоматизирован.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div class="grid-item">
+                        <div class="icon">157</div>
+                        <h4 style="font-size: 1.1rem;">см роста</h4>
+                        <p>Идеальный рост для космического корабля Восток-1</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">26</div>
+                        <h4 style="font-size: 1.1rem;">лет</h4>
+                        <p>Возраст Гагарина при полёте (1961 год)</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">108</div>
+                        <h4 style="font-size: 1.1rem;">минут</h4>
+                        <p>Продолжительность полёта Восток-1</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">7.9</div>
+                        <h4 style="font-size: 1.1rem;">км/сек</h4>
+                        <p>Первая космическая скорость, которую развил корабль</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">327</div>
+                        <h4 style="font-size: 1.1rem;">км</h4>
+                        <p>Высота орбиты над Землёй</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">10G</div>
+                        <h4 style="font-size: 1.1rem;">перегрузок</h4>
+                        <p>Максимальные перегрузки при входе в атмосферу</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🎯 Мировые Рекорды Гагарина</h3>
+                    <div style="margin: 25px 0;">
+                        <div class="highlight">
+                            ✓ <strong>Первый человек в космосе</strong> (12 апреля 1961)
+                        </div>
+                        <div class="highlight">
+                            ✓ <strong>Первый человек на орбите</strong> вокруг Земли
+                        </div>
+                        <div class="highlight">
+                            ✓ <strong>Первый гражданин</strong>, совершивший космический полёт
+                        </div>
+                        <div class="highlight">
+                            ✓ <strong>Самый молодой космонавт</strong> в истории (27 лет при отборе)
+                        </div>
+                        <div class="highlight">
+                            ✓ <strong>Человек с наименьшим ростом</strong>, летавший в космос
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>💫 Цифры и Факты</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin: 15px 0;">🌍 Облетел Землю на расстоянии 40,868 км</li>
+                        <li style="margin: 15px 0;">🛸 Провёл в невесомости 108 минут</li>
+                        <li style="margin: 15px 0;">🌡️ Пережил температуры от -270°С до 1,650°С</li>
+                        <li style="margin: 15px 0;">📡 Передавал телеметрию на протяжении всего полёта</li>
+                        <li style="margin: 15px 0;">🎙️ Произнёс историческое «ПОЕХАЛИ!» перед стартом</li>
+                        <li style="margin: 15px 0;">✍️ Написал в космосе квадратуру круга (шутка!)</li>
+                        <li style="margin: 15px 0;">🏅 Получил звание Героя Советского Союза</li>
+                        <li style="margin: 15px 0;">🌐 Посетил более 30 стран после полёта</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AUTHOR SECTION ===== -->
+    <section class="author-section">
+        <div class="author-wrapper">
+            <div class="author-title">✨ ЭТОТ ПРОЕКТ СОЗДАН ✨</div>
+            <div class="author-name">СЕК АРТЁМ</div>
+            <div class="author-class">📚 11 "Б" класс</div>
+            <div class="author-description">
+                Интерактивный образовательный проект, посвящённый 65-летию полёта Юрия Гагарина в космос и открытию эры пилотируемой космонавтики. Проект включает историческую информацию, научные данные и любопытные факты о первом человеке в космосе.
+            </div>
+            <div class="author-badge">🚀 Проект Создан с Любовью 🌟</div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">
+                🚀 <strong>«ПОЕХАЛИ!»</strong> 🚀<br>
+                Эти слова произнёс Юрий Гагарин перед стартом 12 апреля 1961 года.<br>
+                Они навсегда вошли в историю человечества.
+            </p>
+            <p class="footer-text">
+                Его дерзновение и мужество открыли дверь в космос для всего человечества.<br>
+                <strong>65 лет спустя его наследие продолжает вдохновлять миллионы людей по всему миру.</strong>
+            </p>
+            <p class="footer-text">
+                📅 <strong>12 апреля 1961 — 12 апреля 2026</strong><br>
+                Проект, посвящённый юбилею первого полёта человека в космос
+            </p>
+            <div class="social-links">
+                <a href="#" class="social-link" title="Facebook">f</a>
+                <a href="#" class="social-link" title="Twitter">𝕏</a>
+                <a href="#" class="social-link" title="Instagram">📷</a>
+                <a href="#" class="social-link" title="YouTube">▶</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.getAttribute('data-tab');
+
+                // Hide all tabs
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+
+                // Remove active from all buttons
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+
+                // Show selected tab
+                document.getElementById(tabName).classList.add('active');
+                button.classList.add('active');
+
+                // Smooth scroll
+                document.querySelector('.tabs-wrapper').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const hero = document.querySelector('.hero::before');
+            if (scrollY < window.innerHeight) {
+                document.querySelector('.hero').style.backgroundAttachment = 'fixed';
+            }
+        });
+    </script>
+
+</body>
+</html>
